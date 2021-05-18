@@ -1,7 +1,7 @@
 %flatpak	1
 %_prefix	/app
 %_sysconfdir	%{_prefix}/etc
-%__global_ldflags %{build_ldflags} -L%{_libdir}
+%build_ldflags -Wl,-z,relro %{_ld_symbols_flags} %{_hardened_ldflags} -L%{_libdir}
 %python2_sitelib	%{_prefix}/lib/python2.7/site-packages
 %python2_sitearch	%{_libdir}/python2.7/site-packages
 %python3_sitelib	%{_prefix}/lib/python3.6/site-packages
@@ -32,22 +32,16 @@
   export CONFIG_SITE\
   ACLOCAL_PATH="%{_datadir}/aclocal:%{_usr}/share/aclocal"\
   export ACLOCAL_PATH\
-  CFLAGS="%{optflags}"\
-  export CFLAGS\
   CPATH="%{_prefix}/include"\
   export CPATH\
   CPLUS_INCLUDE_PATH="%{_prefix}/include"\
   export CPLUS_INCLUDE_PATH\
-  CXXFLAGS="%{optflags}"\
-  export CXXFLAGS\
   C_INCLUDE_PATH="%{_prefix}/include"\
   export C_INCLUDE_PATH\
   GI_TYPELIB_PATH="%{_libdir}/girepository-1.0:%{_usr}/%{_lib}/girepository-1.0"\
   export GI_TYPELIB_PATH\
   INFOPATH="%{_datadir}/info"\
   export INFOPATH\
-  LDFLAGS="%{?__global_ldflags}"\
-  export LDFLAGS\
   MANPATH="%{_datadir}/man:"\
   export MANPATH\
   OBJC_INCLUDE_PATH="%{_prefix}/include"\

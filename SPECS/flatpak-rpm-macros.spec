@@ -1,6 +1,6 @@
 Name:           flatpak-rpm-macros
 Version:        32
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Macros for building RPMS for flatpaks
 Source0:        macros.flatpak
 Source1:        distutils.cfg
@@ -44,6 +44,9 @@ install -t $RPM_BUILD_ROOT%{_rpmconfigdir} -m 755 %{SOURCE3}
 %{_rpmconfigdir}/fontconfig-flatpak.prov
 
 %changelog
+* Mon Feb  1 2021 Owen Taylor <otaylor@redhat.com> - 32-3
+- flatpak-rpm-macros :Don't set CFLAGS/CXXFLAGS/LDFLAGS globally in %___build_pre
+
 * Wed Oct 28 2020 Owen Taylor <otaylor@redhat.com> - 32-2
 - Override RPM's fontconfig auto-provide to handle /app/share/fonts
 
